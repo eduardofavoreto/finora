@@ -1,0 +1,171 @@
+:root {
+  --fundo: #ecf1ee;
+  --papel: #f8faf9;
+  --tinta: #16241f;
+  --tinta-suave: #5a6b64;
+  --linha: #cdd8d3;
+  --verde: #0f6b5c;
+  --vermelho: #b83b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0;
+}
+
+h1 {
+  margin: 0;
+  color: var(--verde);
+  font-size: 1.75rem;
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+#saldo {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.positivo {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.negativo {
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+}
+
+input:not([type="radio"]),
+select {
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--verde);
+  border-color: var(--verde);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--verde);
+  border: 0;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.fluxo {
+  display: flex;
+  gap: 2rem;
+}
+
+.fluxo p {
+  margin: 0;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 52rem) {
+  .colunas {
+    grid-template-columns: 5fr 6fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.item-data {
+  color: var(--tinta-suave);
+}
+
+.item-descricao,
+.item-valor {
+  font-weight: 600;
+}

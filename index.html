@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Finora</title>
+</head>
+
+<body>
+    <header>
+        <h1>Finora</h1>
+        <div>
+            <label for="filtro-mes">Mês:</label>
+            <input type="month" id="filtro-mes">
+        </div>
+    </header>
+
+    <main>
+        <section class="resumo">
+            <div>
+                <h2>Saldo do mês</h2>
+                <p id="saldo">R$ 0,00</p>
+            </div>
+            <div class="fluxo">
+                <p>Entrou: <span id="total-receitas" class="positivo">R$ 0,00</span></p>
+                <p>Saiu: <span id="total-despesas" class="negativo">R$ 0,00</span></p>
+            </div>
+        </section>
+
+        <div class="colunas">
+            <div class="coluna">
+                <section>
+                    <h2>Para onde foi o dinheiro</h2>
+                    <ul id="categorias"></ul>
+                    <p id="destino-vazio">Nenhum gasto neste mês ainda.</p>
+                </section>
+
+                <section>
+                    <h2>Novo lançamento</h2>
+
+                    <form id="form">
+                        <label>
+                            <input type="radio" name="tipo" value="despesa" checked> Gasto
+                        </label>
+                        <label>
+                            <input type="radio" name="tipo" value="receita"> Entrada
+                        </label>
+
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao" placeholder="Ex.: almoço, uber" required>
+
+                        <label for="valor">Valor (R$)</label>
+                        <input type="number" id="valor" min="0.01" step="0.01" required>
+
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required>
+
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria">
+                            <option value="Alimentação">Alimentação</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Moradia">Moradia</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                        <button type="submit">Adicionar lançamento</button>
+                    </form>
+                </section>
+            </div>
+
+            <section>
+                <h2>Lançamentos</h2>
+                <ul id="lista">
+                    <li class="item">
+                        <span class="item-data">07/12</span>
+                        <span class="item-descricao">Mercado</span>
+                        <span class="item-valor">− R$ 42,90</span>
+                    </li>
+                </ul>
+                <p id="lista-vazia">Nada registrado neste mês.</p>
+                <button type="button" id="exportar">Exportar CSV</button>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Finora – projeto de estudo. Seus dados ficam salvos apenas neste navegador.</p>
+    </footer>
+</body>
+
+</html>
